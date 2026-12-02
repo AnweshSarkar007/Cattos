@@ -1,0 +1,6 @@
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: transparent; }
+body { user-select: none; }
+.pet-stage { width: 100%; height: 100%; display: grid; place-items: center; position: relative; }
+#miso { width: 184px; height: 196px; object-fit: contain; transform: translate(var(--look-x, 0px), var(--look-y, 0px)) scaleX(var(--look-facing, 1)); transform-origin: 50% 72%; filter: drop-shadow(0 8px 8px #1d28122a); transition: transform 120ms ease-out; }
+@media (prefers-reduced-motion: reduce) { #miso { transition: none; } }

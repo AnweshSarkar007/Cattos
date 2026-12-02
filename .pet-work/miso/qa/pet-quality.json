@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "atlas": "C:\\VSCODE\\GlasafePortal\\.pet-work\\miso\\final\\spritesheet-final.png",
+  "encoded_bytes": 3909948,
+  "sha256": "25bcb7d5490942e168059ac449919d83335c0fdd9ec4721afd784bcb9540df78",
+  "jump": {
+    "idle_baseline": 202,
+    "jump_baselines": [
+      202,
+      193,
+      153,
+      182,
+      202
+    ],
+    "airborne_lift_pixels": 49,
+    "landing_delta_pixels": 0
+  },
+  "look_registration": {
+    "neutral_center_x": 95.5,
+    "look_centers_x": [
+      94.0,
+      94.0,
+      95.0,
+      96.0,
+      95.5,
+      95.0,
+      95.0,
+      95.0,
+      92.5,
+      93.0,
+      95.0,
+      95.0,
+      94.0,
+      94.0,
+      94.0,
+      93.5
+    ],
+    "look_widths": [
+      126,
+      124,
+      122,
+      120,
+      119,
+      120,
+      122,
+      122,
+      127,
+      124,
+      120,
+      120,
+      122,
+      122,
+      124,
+      119
+    ],
+    "maximum_center_drift_pixels": 3.0,
+    "maximum_width_ratio": 1.0672268907563025
+  },
+  "errors": [],
+  "warnings": [
+    "look direction 067.5 accepted with a reviewed warning",
+    "look direction 112.5 accepted with a reviewed warning",
+    "look direction 292.5 accepted with a reviewed warning",
+    "000 has transparent interior hole rows (y=14, y=15, y=16, y=17, +9 more)",
+    "022.5 has transparent interior hole rows (y=14, y=15, y=16, y=17, +6 more)",
+    "045 has transparent interior hole rows (y=13, y=14, y=15, y=16, +2 more)",
+    "067.5 has transparent interior hole rows (y=14)",
+    "135 has transparent interior hole rows (y=16, y=17, y=18)",
+    "157.5 has transparent interior hole rows (y=18, y=19, y=20, y=21, +1 more)",
+    "180 has transparent interior hole rows (y=26, y=27, y=28, y=29, +5 more)",
+    "202.5 has transparent interior hole rows (y=30, y=31, y=32, y=33, +2 more)",
+    "225 has transparent interior hole rows (y=29, y=30)",
+    "157.5->180 diff is a local outlier (3026 pixels vs neighbor average 1742)",
+    "337.5->000 diff is a local outlier (2955 pixels vs neighbor average 1302)"
+  ]
+}
