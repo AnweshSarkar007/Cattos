@@ -1,65 +1,52 @@
 # Miso Desktop Pet
 
-Miso is a small animated cat that lives in a transparent Windows desktop window. It stays above other windows, strolls from one side of the current monitor to the other, can be picked up and dragged, and reacts to a click with a wave.
+Miso is an animated cat that lives in a transparent Windows desktop window. It stays above other windows, strolls between the edges of the current monitor, can be dragged around the desktop, and waves when clicked.
 
-## Features
+## Get the app
 
-- **Autonomous walks:** Miso walks toward the opposite edge of the monitor, pauses for a randomly chosen interval, then walks back.
-- **Drag anywhere:** Hold the left mouse button on Miso and drag it around the desktop. After release, it pauses before resuming its walk.
-- **Click reaction:** A short click makes Miso wave.
-- **Pointer response:** Miso leans toward the system pointer.
-- **Transparent, always-on-top overlay:** The pet stays above other windows. Mouse clicks pass through when the pointer is outside Miso's small window.
-- **Animation states:** Idle, waving, running left, and running right use the included PNG sprite frames.
-- **Browser collection page:** `index.html` provides a responsive page for viewing the pet, its preview animations, and related files.
+The repository includes a portable Windows executable and a per-user setup package in `dist/`:
 
-## Requirements
+- `dist/MisoDesktopPet.exe` — run Miso directly. The sprite frames are embedded in the executable, so it does not need the project folder, Node.js, or npm at runtime.
+- `dist/Miso-Desktop-Pet-Setup.exe` — install Miso for the current Windows account. Setup creates Desktop and Start Menu shortcuts and registers an uninstaller in **Settings > Apps > Installed apps**.
 
-- Windows 10 or later (64-bit for the packaged installer)
-- Node.js and npm to run or build from source
-- Internet access the first time dependencies are installed
+The setup installs to `%LOCALAPPDATA%\Programs\Miso Desktop Pet`. It does not need administrator access. The executable and installer are unsigned; Windows may show an unknown-publisher or SmartScreen notice.
 
-## Run from source
+## Controls and behavior
 
-Open PowerShell in the project folder and run:
+| Action | Control |
+| --- | --- |
+| Move Miso | Hold the left mouse button on the cat and drag |
+| Make Miso wave | Click the cat without dragging |
+| Hide or show Miso | `Ctrl + Shift + H` |
+| Quit Miso | `Ctrl + Shift + Q`, or right-click Miso and choose **Quit Miso** |
+
+Miso pauses for a random interval between walks. It moves toward the opposite edge of the current monitor and settles at the bottom of the work area. After a drag, it waits briefly before walking again. Its idle and wave states animate while the pointer response makes it lean toward the cursor. Clicks pass through the transparent portions outside the cat's image.
+
+## Build the Windows executable and setup package
+
+On Windows, run `build-installer.cmd` from the project folder. The script compiles the native Windows Forms app, embeds its sprite frames, and creates both files in `dist/`:
+
+```text
+dist/MisoDesktopPet.exe
+dist/Miso-Desktop-Pet-Setup.exe
+```
+
+This build uses the .NET Framework C# compiler and Windows IExpress. `build-native.ps1` builds only the portable executable. The sprite assets must be present at `.pet-work/miso/qa/frames/` when building.
+
+## Run the Electron development version
+
+The repository also contains the Electron source. With Node.js and npm installed, run:
 
 ```powershell
 npm install
 npm start
 ```
 
-This starts the desktop pet. Keep the `.pet-work/miso/qa/frames/` directory in the project; Electron loads the sprite frames from there.
+To build the Electron NSIS installer instead, run `npm run build:win`. That build downloads Electron and electron-builder the first time dependencies are installed and writes its output under `dist/`.
 
-To open the companion collection page, open `index.html` in a browser. The page uses other assets under `.pet-work/miso/`, including the animation previews, atlases, and QA images.
+## Browser collection page
 
-## Build the Windows installer
-
-From the project folder, run:
-
-```powershell
-npm install
-npm run build:win
-```
-
-The x64 installer is created at:
-
-```text
-dist/Miso-Desktop-Pet-Setup-1.0.0.exe
-```
-
-The NSIS installer installs for the current Windows user, lets the user choose an install location, creates Start Menu and Desktop shortcuts, and starts Miso when installation finishes. Use **Settings > Apps > Installed apps** to uninstall it.
-
-The installer is not code signed. Windows may show an unknown-publisher or SmartScreen notice when you download or run it.
-
-## Controls
-
-| Action | Control |
-| --- | --- |
-| Move Miso | Hold the left mouse button on the cat and drag |
-| Get a wave | Click the cat without dragging |
-| Hide or show Miso | `Ctrl + Shift + H` |
-| Quit Miso | `Ctrl + Shift + Q` |
-
-The keyboard shortcuts are global while the app is running. On macOS, the source maps the shortcut modifier to `Command`, but the provided installer target is Windows.
+Open `index.html` in a browser to view the responsive pet collection page, preview Miso's moods, and open the pet files. The page uses preview and atlas files under `.pet-work/miso/`; keep those assets in place if you want to use the page.
 
 ## Project layout
 
@@ -68,33 +55,20 @@ The keyboard shortcuts are global while the app is running. On macOS, the source
 ├── index.html                  # Responsive pet collection page
 ├── styles.css                  # Collection page styling
 ├── app.js                      # Collection page interactions
-├── package.json                # Start and Windows installer configuration
-├── desktop/
-│   ├── main.cjs                # Transparent window, walking, dragging, shortcuts
-│   ├── preload.cjs             # Safe renderer-to-main event bridge
-│   ├── pet.html                # Desktop pet window markup
-│   ├── pet.css                 # Transparent pet window styling
-│   └── pet.js                  # Sprite animation and mouse response
-└── .pet-work/miso/
-    └── qa/frames/              # PNG frames used by the desktop pet
+├── package.json                # Electron app and NSIS packaging configuration
+├── build-installer.cmd         # Build the native EXE and setup package
+├── build-native.ps1            # Build the native portable EXE
+├── native/MisoDesktopPet.cs    # Native desktop pet implementation
+├── installer/                  # Per-user setup script and IExpress packaging
+├── desktop/                    # Electron desktop pet implementation
+└── .pet-work/miso/qa/frames/   # PNG animation frames
 ```
 
-The installer packages the `desktop/` source and the sprite frame assets specified by the `build.files` list in `package.json`. It does not package the browser collection page or every working/QA artifact.
+The native executable embeds the frames it uses from these directories:
 
-## Animation assets
+- `idle/`
+- `waving/`
+- `running-left/`
+- `running-right/`
 
-The desktop pet reads numbered PNG frames from these folders:
-
-- `qa/frames/idle/`
-- `qa/frames/waving/`
-- `qa/frames/running-left/`
-- `qa/frames/running-right/`
-
-Each folder is a loop. The renderer selects the active folder based on the pet's current state and cycles through its numbered frames.
-
-## Troubleshooting
-
-- **The pet does not appear:** Confirm the `.pet-work/miso/qa/frames/` folder is present, then run `npm install` and `npm start` from the project root.
-- **Miso does not move or react:** Check that another app is not intercepting global shortcuts; click or drag directly on the cat window.
-- **Installer build fails:** Use a 64-bit Windows environment and rerun `npm install` before `npm run build:win`.
-- **Windows warns about the installer:** The installer is unsigned; only run it if you trust the source you built it from.
+The Electron build uses the frame assets from the same `qa/frames/` tree.
